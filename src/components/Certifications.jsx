@@ -53,10 +53,22 @@ const Certificates = () => {
 
       {/* Swiper Carousel */}
       <Swiper
-  slidesPerView={3}
-  spaceBetween={30}
+  breakpoints={{
+    0: {
+      slidesPerView: 1,
+      spaceBetween: 16,
+    },
+    640: {
+      slidesPerView: 2,
+      spaceBetween: 20,
+    },
+    1024: {
+      slidesPerView: 3,
+      spaceBetween: 30,
+    },
+  }}
   loop={true}
-  speed={4000} // controls flow speed (higher = slower smooth flow)
+  speed={4000}
   freeMode={true}
   allowTouchMove={true}
   autoplay={{
@@ -67,7 +79,7 @@ const Certificates = () => {
   className="max-w-5xl mx-auto"
 >
   {certificates.map((cert, index) => (
-    <SwiperSlide key={index} className="w-[280px]">
+    <SwiperSlide key={index} >
       <div
         className="bg-white/10 backdrop-blur-lg border border-white/20 
                    rounded-xl overflow-hidden shadow-lg cursor-pointer transition hover:scale-105"
